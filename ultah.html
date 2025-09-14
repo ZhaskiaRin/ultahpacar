@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 💙</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #1e3c72, #2a5298, #0f2027, #203a43, #2c5364);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container { max-width: 900px; margin: auto; padding: 20px; }
+    h1, h2, p { text-shadow: 1px 1px 5px rgba(0,0,0,0.4); }
+
+    .btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      background: white;
+      color: #1e3c72;
+      font-size: 1.1em;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #1e3c72; color: white; }
+
+    .hidden { display: none; }
+    .fade { animation: fadeIn 1s; }
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+    .pin-input {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .pin-input input {
+      width: 50px;
+      height: 60px;
+      margin: 0 8px;
+      font-size: 1.5em;
+      text-align: center;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      outline: none;
+    }
+
+    .countdown { font-size: 2em; margin-top: 20px; }
+
+    .letter {
+      background: rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+      font-size: 1.2em;
+      line-height: 1.6;
+      margin-top: 20px;
+      display: none;
+    }
+    .envelope { font-size: 3em; cursor: pointer; }
+
+    /* Video container */
+    .video-container {
+      max-width: 700px;
+      margin: 20px auto;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .video-container video {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    /* Animasi hati jatuh */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #87cefa;
+      font-size: 24px;
+      animation: fall 6s linear infinite;
+      z-index: -1;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- PAGE 1: PIN -->
+    <div id="page1">
+      <h1>🔐 Masukkan PIN</h1>
+      <p>Masukkan kode rahasia 🎁</p>
+      <div class="pin-input">
+        <input type="password" maxlength="1" id="d1">
+        <input type="password" maxlength="1" id="d2">
+        <input type="password" maxlength="1" id="d3">
+        <input type="password" maxlength="1" id="d4">
+      </div>
+      <button class="btn" onclick="checkPIN()">Buka</button>
+      <p id="pinMessage" style="color:yellow;"></p>
+    </div>
+
+    <!-- PAGE 2: Countdown -->
+    <div id="page2" class="hidden fade">
+      <h1>⏳ Menuju Hari Spesial Kamu</h1>
+      <div class="countdown" id="countdown"></div>
+      <button class="btn" onclick="openLetter()">Lanjut 💌</button>
+    </div>
+
+    <!-- PAGE 3: Ucapan / Surat -->
+    <div id="page3" class="hidden fade">
+      <h1>🎉 HAPPY BIRTHDAY SAYANGGG💙</h1>
+      <div class="envelope" onclick="openEnvelope()">✉️</div>
+      <div class="letter" id="letter">
+        <p>Hai Raffa Akram Syahri pacarnya zase yang cantik</p>
+        <p>Selamat ulang tahun 🎂✨</p>
+        <p>Selamat berkelana di umur 18 tahun ya sayangg, selamat menemukan hal-hal baik di umur 18.<br>
+        Seperti yang selalu kamu bilang terbanglah lebih jauh dan itu aku doakan padamu juga yaa.<br>
+        Semoga bintang-bintang merangkai harapan, semoga bulan membawa cahaya kebahagiaan.<br>
+        terus jadi akram yang nyebelin serta penuh yapping HAHA💙</p>
+        <p>I LOVE U MORE AND FUCK UUUUUUUUUU🥰</p>
+      </div>
+      <button class="btn" onclick="openGallery()">Lanjut 📸</button>
+    </div>
+
+    <!-- PAGE 4: Kenangan (2 video) -->
+    <div id="page4" class="hidden fade">
+      <h2>Spesial For You💙</h2>
+      <div class="video-container">
+        <video id="video1" src="vd 1.mp4"></video>
+        <video id="video2" src="vid 2.mp4" class="hidden"></video>
+      </div>
+      <button class="btn hidden" id="btnNextVideo" onclick="openClosing()">Next 🎊</button>
+    </div>
+
+    <!-- PAGE 5: Closing -->
+    <div id="page5" class="hidden fade">
+      <h1>YIPPIYYY HAPPY BIRTHDAY SAYANGGG💙</h1>
+      <h2>berhubung ldr jadi ini ucapan & kuenya ya 🎂🎉</h2>
+    </div>
+  </div>
+
+  <!-- Musik -->
+  <audio id="bgMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // PIN CHECK
+    function checkPIN() {
+      const pin = document.getElementById("d1").value +
+                  document.getElementById("d2").value +
+                  document.getElementById("d3").value +
+                  document.getElementById("d4").value;
+      if (pin === "1509") {
+        document.getElementById("page1").classList.add("hidden");
+        document.getElementById("page2").classList.remove("hidden");
+        launchConfetti();
+        document.getElementById("bgMusic").play();
+        startCountdown();
+      } else {
+        document.getElementById("pinMessage").innerText = "Salah PIN 😅 coba lagi!";
+      }
+    }
+
+    // Countdown
+    function startCountdown() {
+      const birthday = new Date("2025-09-15T00:00:00").getTime();
+      setInterval(() => {
+        const now = new Date().getTime();
+        const diff = birthday - now;
+        if (diff <= 0) {
+          document.getElementById("countdown").innerText = "Hari ini ulang tahunmu 🎂🎉";
+          return;
+        }
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff / (1000*60*60)) % 24);
+        const minutes = Math.floor((diff / (1000*60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        document.getElementById("countdown").innerText =
+          `${days} Hari ${hours} Jam ${minutes} Menit ${seconds} Detik`;
+      }, 1000);
+    }
+
+    // Envelope open
+    function openEnvelope() {
+      document.getElementById("letter").style.display = "block";
+    }
+
+    // Navigasi antar page
+    function openLetter() {
+      document.getElementById("page2").classList.add("hidden");
+      document.getElementById("page3").classList.remove("hidden");
+    }
+    function openGallery() {
+      document.getElementById("page3").classList.add("hidden");
+      document.getElementById("page4").classList.remove("hidden");
+      playVideos();
+    }
+    function openClosing() {
+      document.getElementById("page4").classList.add("hidden");
+      document.getElementById("page5").classList.remove("hidden");
+      launchFireworks();
+    }
+
+    // Video otomatis berurutan
+    function playVideos() {
+      let v1 = document.getElementById("video1");
+      let v2 = document.getElementById("video2");
+      let btnNext = document.getElementById("btnNextVideo");
+
+      v1.play();
+      v1.onended = function() {
+        v1.classList.add("hidden");
+        v2.classList.remove("hidden");
+        v2.play();
+      };
+
+      v2.onended = function() {
+        btnNext.classList.remove("hidden");
+      };
+    }
+
+    // Confetti efek
+    function launchConfetti() {
+      var duration = 3 * 1000;
+      var end = Date.now() + duration;
+      (function frame() {
+        confetti({ particleCount: 7, angle: 60, spread: 55, origin: { x: 0 } });
+        confetti({ particleCount: 7, angle: 120, spread: 55, origin: { x: 1 } });
+        if (Date.now() < end) { requestAnimationFrame(frame); }
+      }());
+    }
+
+    // Fireworks efek
+    function launchFireworks() {
+      var end = Date.now() + 4000;
+      (function frame() {
+        confetti({
+          particleCount: 100,
+          startVelocity: 30,
+          spread: 360,
+          origin: { x: Math.random(), y: Math.random() - 0.2 }
+        });
+        if (Date.now() < end) { requestAnimationFrame(frame); }
+      }());
+    }
+
+    // Animasi hati jatuh
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      heart.innerText = "💙";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
